@@ -1,0 +1,53 @@
+CREATE DATABASE IF NOT EXISTS agenda
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE agenda;
+
+ALTER TABLE produtos ADD COLUMN imagem VARCHAR(255) NULL AFTER estoque;
+
+-- 1. Tabela de Contatos (Ajustado para o plural: contatos)
+CREATE TABLE contatos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    email VARCHAR(100),
+    telefone VARCHAR(14),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. Tabela de Clientes (Ajustado para o plural: clientes e adicionada coluna endereco)
+CREATE TABLE clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    cpf VARCHAR(14) UNIQUE,
+    email VARCHAR(100),
+    telefone VARCHAR(14),
+    endereco VARCHAR(255), -- <-- Faltava essa coluna aqui!
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 3. Tabela de Produtos (Ajustado para o plural: produtos)
+CREATE TABLE produtos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    descricao VARCHAR(100),
+    preco DECIMAL(10,2),
+    estoque INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Inserção de dados de exemplo (Agora os nomes coincidem perfeitamente)
+INSERT INTO contatos (nome, email, telefone) VALUES  
+('Ana Silva', 'ana@email.com', '11999999999'),
+('Bruno Costa', 'bruno@email.com', '11888888888'),
+('Carlos Souza', 'carlos@email.com', '11777777777');
+
+INSERT INTO clientes (nome, cpf, email, telefone, endereco) VALUES  
+('Empresa A', '111.111.111-11', 'contato@empresaa.com', '1140028922', 'Rua A, 123'),
+('Empresa B', '222.222.222-22', 'contato@empresab.com', '1140028923', 'Av B, 456'),
+('Empresa C', '333.333.333-33', 'contato@empresac.com', '1140028924', 'Al. C, 789');
+
+INSERT INTO produtos (nome, descricao, preco, estoque) VALUES  
+('Notebook', 'Intel i7, 16GB RAM', 4500.00, 10),
+('Mouse Sem Fio', 'Mouse óptico ergonômico', 89.90, 50),
+('Teclado Mecânico', 'Switch blue RGB', 250.00, 25);
