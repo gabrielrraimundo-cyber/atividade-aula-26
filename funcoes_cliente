@@ -1,0 +1,39 @@
+<?php
+function obterClientes(PDO $pdo): array {
+    $stmt = $pdo->query('SELECT * FROM clientes ORDER BY nome');
+    return $stmt->fetchAll();
+}
+
+function exibirTabelaClientes(array $clientes): void {
+    echo "<table>\n";
+    echo "  <thead>\n";
+    echo "    <tr><th>#</th><th>Nome</th><th>CPF</th><th>E-mail</th><th>Telefone</th><th>Endereço</th><th>Ações</th></tr>\n";
+    echo "  </thead>\n";
+    echo "  <tbody>\n";
+
+    foreach ($clientes as $indice => $cliente) {
+        $num   = $indice + 1;
+        $id    = (int)$cliente['id'];
+        $nome  = htmlspecialchars($cliente['nome']);
+        $cpf   = htmlspecialchars($cliente['cpf']);
+        $email = htmlspecialchars($cliente['email']);
+        $fone  = htmlspecialchars($cliente['telefone']);
+        $end   = htmlspecialchars($cliente['endereco']);
+
+        echo "    <tr>\n";
+        echo "      <td>{$num}</td>\n";
+        echo "      <td>{$nome}</td>\n";
+        echo "      <td>{$cpf}</td>\n";
+        echo "      <td>{$email}</td>\n";
+        echo "      <td>{$fone}</td>\n";
+        echo "      <td>{$end}</td>\n";
+        echo "      <td>
+                    <a href='editar_cliente.php?id={$id}'>Editar</a> | 
+                    <a href='excluir_cliente.php?id={$id}'>Excluir</a>
+                  </td>\n";
+        echo "    </tr>\n";
+    }
+
+    echo "  </tbody>\n";
+    echo "</table>\n";
+}
